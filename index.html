@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hackathon Multimodal Bot</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="chat-container">
+        <div class="chat-header">
+            <h2>Hackathon AI Bot 🤖</h2>
+        </div>
+        <div id="chat-window"></div>
+
+        <form id="chat-form">
+            <input type="text" id="user-text" placeholder="Type your message..." required>
+            <div class="input-options">
+                <input type="file" id="image-upload" accept="image/*">
+                <button type="button" id="camera-btn" class="camera-btn">📷 Camera</button>
+            </div>
+            <div id="captured-indicator" class="captured-indicator" style="display: none;">
+                📷 Photo ready to send
+                <button type="button" id="test-photo-btn" class="test-btn">Test Photo</button>
+            </div>
+            <button type="submit">Send</button>
+        </form>
+        
+        <!-- Camera Modal -->
+        <div id="camera-modal" class="camera-modal">
+            <div class="camera-content">
+                <div class="camera-header">
+                    <h3>📷 Take Photo</h3>
+                    <button type="button" id="close-camera" class="close-btn">×</button>
+                </div>
+                <video id="camera-video" autoplay playsinline></video>
+                <canvas id="camera-canvas" style="display: none;"></canvas>
+                <div class="camera-controls">
+                    <button type="button" id="capture-btn" class="capture-btn">📸 Capture</button>
+                    <button type="button" id="retake-btn" class="retake-btn" style="display: none;">🔄 Retake</button>
+                    <button type="button" id="send-photo-btn" class="send-photo-btn" style="display: none;">📤 Send Photo</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

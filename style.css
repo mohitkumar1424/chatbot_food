@@ -1,0 +1,463 @@
+/* Modern Chat Interface with Dark Theme */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.chat-container {
+    width: 90%;
+    max-width: 500px;
+    background: #1a1a1a;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    overflow: hidden;
+    border: 1px solid #333;
+}
+
+.chat-header {
+    background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+    color: white;
+    padding: 25px;
+    text-align: center;
+    position: relative;
+}
+
+.chat-header h2 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.chat-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+}
+
+#chat-window {
+    height: 400px;
+    overflow-y: auto;
+    padding: 20px;
+    background: #1a1a1a;
+    scrollbar-width: thin;
+    scrollbar-color: #444 #1a1a1a;
+}
+
+#chat-window::-webkit-scrollbar {
+    width: 6px;
+}
+
+#chat-window::-webkit-scrollbar-track {
+    background: #1a1a1a;
+}
+
+#chat-window::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 3px;
+}
+
+#chat-window::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+.message {
+    margin: 15px 0;
+    padding: 15px 20px;
+    border-radius: 18px;
+    max-width: 80%;
+    position: relative;
+    animation: fadeInUp 0.3s ease-out;
+    word-wrap: break-word;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.user {
+    background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+    color: white;
+    margin-left: auto;
+    border-bottom-right-radius: 5px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.bot {
+    background: #2a2a2a;
+    color: #e0e0e0;
+    margin-right: auto;
+    border-bottom-left-radius: 5px;
+    border: 1px solid #333;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.bot.thinking {
+    background: #1a1a1a;
+    color: #888888;
+    font-style: italic;
+    animation: thinking 1.5s ease-in-out infinite;
+}
+
+@keyframes thinking {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+}
+
+.message::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    width: 20px;
+    height: 20px;
+}
+
+.user::before {
+    right: -10px;
+    background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.bot::before {
+    left: -10px;
+    background: #2a2a2a;
+    clip-path: polygon(100% 0, 0 0, 100% 100%);
+}
+
+.message-time {
+    font-size: 0.7rem;
+    opacity: 0.7;
+    margin-top: 5px;
+    display: block;
+}
+
+.user .message-time {
+    text-align: right;
+}
+
+.bot .message-time {
+    text-align: left;
+}
+
+.error {
+    background: #4a2a2a !important;
+    border-color: #8b4444 !important;
+    color: #ffcccc !important;
+}
+
+.error::before {
+    background: #4a2a2a !important;
+}
+
+img.chat-image {
+    max-width: 200px;
+    margin-top: 10px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    border: 2px solid #333;
+}
+
+#chat-form {
+    background: #2a2a2a;
+    padding: 25px;
+    border-top: 1px solid #333;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#user-text {
+    padding: 15px 20px;
+    border: none;
+    border-radius: 25px;
+    background: #3a3a3a;
+    color: #e0e0e0;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+#user-text:focus {
+    border-color: #000000;
+    background: #404040;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.3);
+}
+
+#user-text::placeholder {
+    color: #888;
+}
+
+#image-upload {
+    background: #3a3a3a;
+    color: #e0e0e0;
+    padding: 10px;
+    border-radius: 15px;
+    border: 2px dashed #555;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+#image-upload:hover {
+    border-color: #000000;
+    background: #404040;
+}
+
+#image-upload::-webkit-file-upload-button {
+    background: #000000;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    margin-right: 10px;
+    transition: all 0.3s ease;
+}
+
+#image-upload::-webkit-file-upload-button:hover {
+    background: #1a1a1a;
+    transform: translateY(-2px);
+}
+
+/* Input Options Layout */
+.input-options {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+/* Camera Button */
+.camera-btn {
+    background: #000000;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+    border: 2px solid #333;
+}
+
+.camera-btn:hover {
+    background: #1a1a1a;
+    border-color: #000000;
+    transform: translateY(-2px);
+}
+
+/* Camera Modal */
+.camera-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+}
+
+.camera-content {
+    background: #1a1a1a;
+    margin: 5% auto;
+    padding: 0;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 500px;
+    border: 1px solid #333;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    overflow: hidden;
+}
+
+.camera-header {
+    background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #333;
+}
+
+.camera-header h3 {
+    margin: 0;
+    font-size: 1.3rem;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+    padding: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.close-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+#camera-video {
+    width: 100%;
+    height: 300px;
+    background: #000;
+    object-fit: cover;
+}
+
+#camera-canvas {
+    width: 100%;
+    height: 300px;
+    background: #000;
+    object-fit: cover;
+}
+
+.camera-controls {
+    padding: 20px;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    background: #2a2a2a;
+}
+
+.capture-btn, .retake-btn, .send-photo-btn {
+    background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.capture-btn:hover, .retake-btn:hover, .send-photo-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+}
+
+.retake-btn {
+    background: linear-gradient(135deg, #333 0%, #555 100%);
+}
+
+.send-photo-btn {
+    background: linear-gradient(135deg, #006400 0%, #008000 100%);
+}
+
+/* Captured Image Indicator */
+.captured-indicator {
+    background: linear-gradient(135deg, #006400 0%, #008000 100%);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 15px;
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: 2px solid #00ff00;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.7; }
+    100% { opacity: 1; }
+}
+
+.test-btn {
+    background: #ff6b35;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    margin-left: 10px;
+    transition: all 0.3s ease;
+}
+
+.test-btn:hover {
+    background: #e55a2b;
+    transform: translateY(-1px);
+}
+
+button[type="submit"] {
+    background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+}
+
+button[type="submit"]:active {
+    transform: translateY(0);
+}
+
+/* Loading animation for bot messages */
+.bot.typing::after {
+    content: '...';
+    animation: typing 1.5s infinite;
+}
+
+@keyframes typing {
+    0%, 20% { content: '.'; }
+    40% { content: '..'; }
+    60%, 100% { content: '...'; }
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+    .chat-container {
+        width: 95%;
+        margin: 10px;
+    }
+    
+    .message {
+        max-width: 90%;
+        padding: 12px 16px;
+    }
+    
+    .chat-header h2 {
+        font-size: 1.5rem;
+    }
+    
+    #chat-window {
+        height: 350px;
+    }
+}
